@@ -1,0 +1,31 @@
+ # Setting Up Samba
+
+sudo mkdir -p /srv/samba/share
+sudo chown -R pi:pi /srv/samba/share
+sudo chmod -R 2775 /srv/samba/share
+
+
+sudo nano /etc/samba/smb.conf
+ [share]
+    path = /srv/samba/share
+     browseable = yes
+     writable = yes
+     guest ok = yes
+     create mask = 0660
+     directory mask = 0771
+     read only = no
+     force user = pi
+
+sudo systemctl restart smbd
+sudo systemctl restart nmbd
+
+ ## Check that it works
+smbclient //localhost/share -U pi
+
+
+
+
+
+
+
+

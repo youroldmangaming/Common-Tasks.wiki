@@ -1,4 +1,4 @@
- # Setting Up Samba
+Setting Up Samba
 
 sudo mkdir -p /srv/samba/share
 sudo chown -R pi:pi /srv/samba/share
@@ -21,6 +21,10 @@ sudo systemctl restart nmbd
 
  ## Check that it works
 smbclient //localhost/share -U pi
+
+
+---------------------------------------------------------------
+
 
 
 
